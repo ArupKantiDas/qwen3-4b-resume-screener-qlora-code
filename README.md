@@ -17,6 +17,14 @@ Public Hugging Face adapter: https://huggingface.co/arupkd/qwen3-4b-resume-scree
 - `colab_output_log.md`: captured cell outputs from the notebook UI.
 - `screenshots/`: visual proof from Colab and Hugging Face.
 
+## Screenshot evidence
+
+- `colab-gpu-runtime-t4.png`: the run used a Tesla T4 with CUDA available and bf16 support.
+- `colab-model-load-vram.png`: Qwen3 model files loaded successfully; peak VRAM after 4-bit load was 2.72 GB.
+- `colab-bf16-smoke-test.png`: the bf16 smoke test ran and showed peak VRAM of 5.26 GB.
+- `colab-final-eval-panel.png`: final base-vs-adapter eval summary.
+- `huggingface-public-model.png`: public Hugging Face model repo page.
+
 ## Architecture notes
 
 Why QLoRA: full fine-tuning a 4B model is too heavy for a free Colab T4. QLoRA keeps the base model in 4-bit form and trains a small LoRA adapter.
