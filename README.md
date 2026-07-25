@@ -37,6 +37,25 @@ Why before/after eval: training loss is not enough. The adapter must be compared
 
 Why the result is limited: the held-out eval has only 30 rows and the label quality needs more work. This is a workflow proof, not a production hiring decision system.
 
+## Options and tradeoffs considered
+
+| Option | Why consider it | Tradeoff | Decision |
+|---|---|---|---|
+| Hosted API only | Fastest path and strong general models | Does not prove open-weight model handling | Not enough for this proof |
+| Full fine-tune | Maximum control over all weights | Too heavy for a free T4 and harder to govern quickly | Rejected for this sprint |
+| QLoRA adapter | Fits a T4 and creates a real open-weight artifact | Quality depends heavily on data and eval quality | Chosen |
+| RAG-only | Good when facts must stay fresh or private | Does not prove fine-tuning skill | Not the right proof |
+| Larger model | Likely better raw quality | Higher cost and slower iteration | Later option |
+
+## What I would do differently in production
+
+- Use approved datasets, protect PII, and track data lineage.
+- Expand the eval set well beyond 30 examples.
+- Add slice metrics, adversarial cases, and regression tests in CI.
+- Run bias and adverse-impact checks before any employment workflow use.
+- Serve the model through a gateway with tenant, prompt, model, adapter, output, parse, and cost logs.
+- Keep a human review path, rollback plan, and clear owner for every deployed model version.
+
 ## Final observed eval
 
 | Model | N | Strict JSON | Schema-valid | Decision accuracy |
