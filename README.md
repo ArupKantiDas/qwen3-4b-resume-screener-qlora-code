@@ -56,6 +56,17 @@ Why the result is limited: the held-out eval has only 30 rows and the label qual
 - Serve the model through a gateway with tenant, prompt, model, adapter, output, parse, and cost logs.
 - Keep a human review path, rollback plan, and clear owner for every deployed model version.
 
+## MLOps when an open model is involved
+
+Open-model MLOps is artifact lifecycle management. The platform has to track more than prompt text.
+
+- Pin the base model revision, adapter checkpoint, tokenizer, prompt template, dataset snapshot, and eval set.
+- Keep the base model and LoRA adapter as separate versioned artifacts.
+- Promote adapters only after CI gates pass: JSON validity, schema validity, task metrics, bias checks, and regression tests.
+- Use a model gateway to log model version, adapter version, prompt version, parse result, latency, cost, tenant, and user context.
+- Check model license, dependency versions, downloaded files, secrets handling, and artifact storage rules.
+- Keep rollback simple: a bad adapter should be removable without rebuilding the whole product.
+
 ## Final observed eval
 
 | Model | N | Strict JSON | Schema-valid | Decision accuracy |
