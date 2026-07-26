@@ -2,6 +2,12 @@
 
 This repo contains the Colab code and captured outputs for a small open-weight model sprint.
 
+## Evidence trail
+
+- [Decision-led case study](https://arupdas.com/work/qwen-qlora-model-lifecycle?utm_source=github&utm_medium=referral&utm_campaign=decision_series&utm_content=qwen_qlora)
+- [LinkedIn decision post](https://www.linkedin.com/feed/update/urn:li:activity:7486989841176518656/)
+- [Public LoRA adapter](https://huggingface.co/arupkd/qwen3-4b-resume-screener-lora)
+
 ## What this proves
 
 The goal was not to claim a production-ready hiring model. The goal was to close a practical gap: show that I can work hands-on with an open-weight model, train a small adapter, recover from notebook/runtime issues, publish the artifact, and evaluate it honestly.
